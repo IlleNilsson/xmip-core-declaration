@@ -1,43 +1,48 @@
-# Xmip repository template — Rust
+# xmip-core-declaration
 
-This repository is the starter snapshot for a Rust Xmip module repository. It is
-not an Xmip runtime capability.
+Every technology's declaration, gathered for the surfaces: the names,
+settings, kinds and words a Location of each is configured with, and none
+of their code (ADR-0064, amendments 2026-10-22 and 2026-11-26; open
+problem 48).
 
-For a .NET 11 surface — the PowerShell module, the MAUI desktop GUI or the
-Blazor web GUI — use
-[xmip-template-dotnet](https://github.com/IlleNilsson/xmip-template-dotnet)
-instead. ADR-0014: those surfaces are .NET 11 over the C ABI; the command
-line is Rust, on the runtime's traits (amendments 2026-10-12 and
-2026-11-17).
+The owner, 2026-10-22: the runtime library the surfaces load — VS Code's
+language server, the desktop and the command line — carries every
+technology's declaration, so every Location's settings are suggested and
+checked on every surface. Each declaration is a `const` in its technology's
+crate, in its `declaration` module beside its code, and the crate's
+`declaration` feature builds it alone, its code and what that is built on
+behind the default feature. A
+platform service depends on no technology (`architecture.toml`), so the
+runtime cannot gather them; this crate does, and holds nothing of its own
+but the list.
 
-A repository generated from this template has independent history. Later
-template changes do not automatically rewrite generated repositories.
+| Item | What it is |
+| --- | --- |
+| `Transport` | A transport technology's declaration: its `settings` and the `schemes` a Location's address chooses it by, the technology's own `declaration::SETTINGS` and `SCHEMES` |
+| `TRANSPORTS` | Every transport technology gathered, by module name |
 
-## Before implementation
+[xmip-core-operate](https://github.com/IlleNilsson/xmip-core-operate), the
+library the surfaces load, links this crate in its node build and carries
+each declaration into the runtime's catalogue once in the process
+(`operate::catalogue::carried`), before `xmip_validate_v1` or
+`xmip_start_v1` reads it and `xmip_technology_catalogue_v1` answers it. So
+the language server offers a file Send Location's `name` and an `aws-s3://`
+Location's `access_key_id` though no node in its process loaded either
+technology, and a Location's settings are held to its technology's
+declaration wherever the library validates it.
 
-Follow [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md), and item 3 first. The new
-repository must be classified and declared in the authoritative Xmip
-architecture manifest before its responsibility or dependencies are treated as
-accepted architecture.
+**Gathered**: every transport, 86 of them, each a dependency without its
+default and with its `declaration`, one `transport!(…)` line in
+`TRANSPORTS`. The vendor crates
+[aws](https://github.com/IlleNilsson/xmip-core-transport-aws) and
+[azure](https://github.com/IlleNilsson/xmip-core-transport-azure) come
+with the transports whose declarations take a setting from them, aws-s3's
+`access_key_id` and azure-event-hubs' `key_name` among them, and are not
+listed themselves. The 20 contracts have their `declaration` feature too;
+their list follows once open problem 217 settles how the runtime's
+catalogue carries a contract.
 
-## Toolchain
-
-`rust-toolchain.toml` pins the toolchain for the whole estate. rustup reads it
-automatically and installs what is missing. Do not change it here — raising it
-is one deliberate change across every repository.
-
-## Shared governance
-
-Repository-specific licensing remains explicit in [LICENSE](LICENSE).
-Contribution, security, support, issue and pull-request defaults are inherited
-from [IlleNilsson/.github](https://github.com/IlleNilsson/.github) when they are
-not overridden locally.
-
-## Verification
-
-The included workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`. It does not run on pushes, pull requests or a
-schedule.
-
-The ordered stages are formatting, semantic analysis, linting, compilation and
-linking, and test execution. Packaging and publishing are not configured.
+`test/Declaration.Test.ps1` in the estate holds what this crate builds: each
+technology built with its declaration alone compiles nothing beyond its
+capability's own build and other technologies' declarations, and this crate
+gathers every transport that declares one and builds nothing more.

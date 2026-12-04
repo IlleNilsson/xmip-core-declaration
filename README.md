@@ -21,7 +21,7 @@ but the list.
 | `Transport` | A transport technology's declaration: its `settings` and the `schemes` a Location's address chooses it by, the technology's own `declaration::SETTINGS` and `SCHEMES` |
 | `TRANSPORTS` | Every transport technology gathered, by module name |
 
-[xmip-core-operate](https://github.com/IlleNilsson/xmip-core-operate), the
+[xmip-core-operate](https://github.com/xmip-io/xmip-core-operate), the
 library the surfaces load, links this crate in its node build and carries
 each declaration into the runtime's catalogue once in the process
 (`operate::catalogue::carried`), before `xmip_validate_v1` or
@@ -34,8 +34,8 @@ declaration wherever the library validates it.
 **Gathered**: every transport, 86 of them, each a dependency without its
 default and with its `declaration`, one `transport!(…)` line in
 `TRANSPORTS`. The vendor crates
-[aws](https://github.com/IlleNilsson/xmip-core-transport-aws) and
-[azure](https://github.com/IlleNilsson/xmip-core-transport-azure) come
+[aws](https://github.com/xmip-io/xmip-core-transport-aws) and
+[azure](https://github.com/xmip-io/xmip-core-transport-azure) come
 with the transports whose declarations take a setting from them, aws-s3's
 `access_key_id` and azure-event-hubs' `key_name` among them, and are not
 listed themselves. The 20 contracts have their `declaration` feature too;

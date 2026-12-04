@@ -3,7 +3,7 @@ name = "xmip-core-declaration"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-declaration"
+repository = "https://github.com/xmip-io/xmip-core-declaration"
 description = "Every technology's declaration, gathered: the names, settings, kinds and words a Location of each is configured with, and none of their code, which the surfaces' runtime library links (ADR-0064, amendment 2026-11-26)."
 publish.workspace = true
 
